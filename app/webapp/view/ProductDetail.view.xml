@@ -1,0 +1,139 @@
+<!--
+  ProductDetail.view.xml — Module 4
+  ===================================
+  Page détail. Route : pattern="products/{productId}"
+  Démontre :
+  • bindElement() — lie la vue entière à un objet du modèle
+  • attachPatternMatched() — réagit aux paramètres de route
+  • showNavButton + navButtonPress → History.go(-1)
+  • ObjectHeader, Table de specs, RatingIndicator
+-->
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    controllerName="com.uit.myapp.controller.ProductDetail"
+    displayBlock="true">
+
+  <Page
+      id="productDetailPage"
+      title="{i18n>productDetailTitle}"
+      showNavButton="true"
+      navButtonPress=".onNavBack">
+
+    <!-- Boutons d'action dans le header -->
+    <headerContent>
+      <Button
+          icon="sap-icon>//share-2"
+          tooltip="Partager le lien"
+          press=".onShare"/>
+    </headerContent>
+
+    <content>
+      <VBox class="sapUiResponsiveMargin">
+
+        <!-- En-tête produit (lié via bindElement) -->
+        <ObjectHeader
+            id="productHeader"
+            title="{products>name}"
+            number="{products>price}"
+            numberUnit="EUR"
+            icon="sap-icon://product"
+            intro="{products>ref}">
+          <attributes>
+            <ObjectAttribute
+                title="{i18n>labelCategory}"
+                text="{products>categoryLabel}"/>
+            <ObjectAttribute
+                title="{i18n>labelStock}"
+                text="{= ${products>stock} + ' unités'}"/>
+          </attributes>
+          <statuses>
+            <ObjectStatus
+                title="{i18n>labelStatus}"
+                text="{= ${products>status} === 'A' ? 'Disponible' :
+                           ${products>status} === 'L' ? 'Stock faible' : 'Rupture'}"
+                state="{= ${products>status} === 'A' ? 'Success' :
+                            ${products>status} === 'L' ? 'Warning' : 'Error'}"/>
+          </statuses>
+        </ObjectHeader>
+
+        <!-- Note produit -->
+        <Panel
+            headerText="Note utilisateurs"
+            class="sapUiSmallMarginBottom"
+            width="auto">
+          <content>
+            <HBox alignItems="Center" class="sapUiSmallMargin">
+              <RatingIndicator
+                  value="{products>rating}"
+                  maxValue="5"
+                  editable="false"
+                  class="sapUiSmallMarginEnd"/>
+              <Text text="{= ${products>rating} + ' / 5'}"/>
+            </HBox>
+          </content>
+        </Panel>
+
+        <!-- Description -->
+        <Panel
+            headerText="{i18n>sectionGeneral}"
+            class="sapUiSmallMarginBottom"
+            width="auto"
+            expandable="true"
+            expanded="true">
+          <content>
+            <VBox class="sapUiSmallMargin">
+              <Text text="{products>description}" wrapping="true"/>
+            </VBox>
+          </content>
+        </Panel>
+
+        <!-- Spécifications techniques -->
+        <Panel
+            headerText="{i18n>sectionSpecs}"
+            class="sapUiSmallMarginBottom"
+            width="auto"
+            expandable="true"
+            expanded="true">
+          <content>
+            <Table items="{products>specs}" class="sapUiSmallMarginBottom">
+              <columns>
+                <Column width="40%"><Text text="Caractéristique"/></Column>
+                <Column><Text text="Valeur"/></Column>
+              </columns>
+              <items>
+                <ColumnListItem>
+                  <cells>
+                    <Text text="{products>label}"/>
+                    <Text text="{products>value}"/>
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </content>
+        </Panel>
+
+        <!-- Navigation : retour à la liste ou produit précédent/suivant -->
+        <HBox justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
+          <Button
+              id="btnPrevProduct"
+              text="← Précédent"
+              press=".onNavToPrevProduct"/>
+          <Button
+              text="Retour à la liste"
+              icon="sap-icon://list"
+              press=".onNavToList"/>
+          <Button
+              id="btnNextProduct"
+              text="Suivant →"
+              press=".onNavToNextProduct"/>
+        </HBox>
+
+      </VBox>
+    </content>
+
+  </Page>
+
+</mvc:View>

@@ -1,0 +1,22 @@
+<!--
+  NotFound.view.xml — Module 4
+  Route : pattern=":all*:" (catch-all)
+-->
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="com.uit.myapp.controller.NotFound"
+    displayBlock="true">
+  <Page title="{i18n>notFoundTitle}" showNavButton="true" navButtonPress=".onNavBack">
+    <content>
+      <VBox class="sapUiResponsiveMargin" alignItems="Center">
+        <core:Icon src="sap-icon://error" size="5rem" color="Negative" class="sapUiLargeMarginTop sapUiLargeMarginBottom"
+            xmlns:core="sap.ui.core"/>
+        <Title text="404 — Page introuvable" level="H2" class="sapUiSmallMarginBottom"/>
+        <Text text="{i18n>notFoundText}" class="sapUiSmallMarginBottom"/>
+        <Button text="{i18n>notFoundAction}" type="Emphasized"
+            icon="sap-icon://home" press=".onNavToHome"/>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

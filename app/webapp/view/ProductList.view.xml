@@ -1,0 +1,107 @@
+<!--
+  ProductList.view.xml — Module 4
+  ================================
+  Page liste. Route : pattern="products"
+  Démontre :
+  • navTo("productDetail", { productId: id }) avec paramètre
+  • Filtrage de Table
+  • Toolbar avec bouton Retour vers Home
+-->
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="com.uit.myapp.controller.ProductList"
+    displayBlock="true">
+
+  <Page
+      id="productListPage"
+      title="{i18n>productListTitle}"
+      showNavButton="true"
+      navButtonPress=".onNavBack">
+
+    <content>
+
+      <Table
+          id="productsTable"
+          items="{products>/products}"
+          mode="SingleSelectMaster"
+          selectionChange=".onProductSelect"
+          class="sapUiResponsiveMargin">
+
+        <headerToolbar>
+          <Toolbar>
+            <Title text="{i18n>productListTitle}"/>
+            <ToolbarSpacer/>
+            <SearchField
+                id="searchField"
+                width="40%"
+                placeholder="{i18n>searchPlaceholder}"
+                search=".onSearch"
+                liveChange=".onSearch"/>
+          </Toolbar>
+        </headerToolbar>
+
+        <!-- Barre de filtres par catégorie -->
+        <infoToolbar>
+          <OverflowToolbar>
+            <Label text="Filtrer :"/>
+            <SegmentedButton
+                id="filterSegment"
+                selectedKey="{/filterKey}"
+                selectionChange=".onFilterChange">
+              <items>
+                <SegmentedButtonItem key="all"  text="{i18n>filterAll}"/>
+                <SegmentedButtonItem key="A"    text="{i18n>filterAvailable}"/>
+                <SegmentedButtonItem key="L"    text="{i18n>filterLow}"/>
+                <SegmentedButtonItem key="O"    text="{i18n>filterOut}"/>
+              </items>
+            </SegmentedButton>
+          </OverflowToolbar>
+        </infoToolbar>
+
+        <columns>
+          <Column><Text text="{i18n>colName}"/></Column>
+          <Column><Text text="{i18n>colCategory}"/></Column>
+          <Column hAlign="End"><Text text="{i18n>colPrice}"/></Column>
+          <Column><Text text="{i18n>colStatus}"/></Column>
+        </columns>
+
+        <items>
+          <ColumnListItem
+              type="Navigation"
+              press=".onProductPress">
+            <cells>
+              <ObjectIdentifier title="{products>name}" text="{products>ref}"/>
+              <Text text="{products>categoryLabel}"/>
+              <ObjectNumber
+                  number="{products>price}"
+                  unit="EUR"
+                  state="{= ${products>price} > 500 ? 'Error' : 'Success'}"/>
+              <ObjectStatus
+                  text="{= ${products>status} === 'A' ? 'Disponible' :
+                             ${products>status} === 'L' ? 'Stock faible' : 'Rupture'}"
+                  state="{= ${products>status} === 'A' ? 'Success' :
+                              ${products>status} === 'L' ? 'Warning' : 'Error'}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+
+        <!-- <noDataText>Aucun produit trouvé.</noDataText> -->
+
+      </Table>
+
+    </content>
+
+    <!-- Footer avec nombre de résultats -->
+    <footer>
+      <Bar>
+        <contentRight>
+          <Text text="{= ${products>/products}.length + ' produit(s)'}"/>
+        </contentRight>
+      </Bar>
+    </footer>
+
+  </Page>
+
+</mvc:View>

@@ -1,0 +1,13 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+    controllerName="com.uit.myapp.controller.CategoryList">
+    <Page title="Catégories" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <List items="{products>/categories}" class="sapUiResponsiveMargin">
+                <items>
+                    <StandardListItem title="{products>label}"
+                        icon="{products>icon}" type="Active" press=".onCategoryPress" />
+                </items>
+            </List>
+        </content>
+    </Page>
+</mvc:View>

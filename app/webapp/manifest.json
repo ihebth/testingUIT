@@ -1,0 +1,141 @@
+{
+  "_version": "1.12.0",
+
+  "sap.app": {
+    "id": "com.uit.myapp",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "applicationVersion": {
+      "version": "${version}"
+    },
+    "sourceTemplate": {
+      "id": "generator-ui5-app",
+      "version": "1.1.0"
+    }
+  },
+
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {},
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "com.uit.myapp.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+
+    "dependencies": {
+      "minUI5Version": "1.147.2",
+      "libs": {
+        "sap.ui.core": {},
+        "sap.m": {}
+      }
+    },
+
+    "handleValidation": true,
+
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.uit.myapp.i18n.i18n"
+        }
+      }
+    },
+
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "com.uit.myapp.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "async": true
+      },
+      "routes": [
+        {
+          "pattern": "",
+          "name": "home",
+          "target": "home"
+        },
+        {
+          "pattern": "products",
+          "name": "productList",
+          "target": "productList"
+        },
+        {
+          "pattern": "products/{productId}",
+          "name": "productDetail",
+          "target": "productDetail"
+        },
+        {
+          "pattern": "categories/{categoryId}/products/{productId}",
+          "name": "productDetailWithCategory",
+          "target": "productDetail"
+        },
+        {
+          "pattern": "about",
+          "name": "about",
+          "target": "about"
+        },
+        {
+          "pattern": "categories",
+          "name": "categoryList",
+          "target": "categoryList"
+        },
+        {
+          "pattern": ":all*:",
+          "name": "notFound",
+          "target": "notFound"
+        }
+      ],
+      "targets": {
+        "home": {
+          "viewId": "home",
+          "viewName": "Home",
+          "viewLevel": 0
+        },
+        "productList": {
+          "viewId": "productList",
+          "viewName": "ProductList",
+          "viewLevel": 1
+        },
+        "categoryList": {
+          "viewId": "categoryList",
+          "viewName": "CategoryList",
+          "viewLevel": 1
+        },
+        "productDetail": {
+          "viewId": "productDetail",
+          "viewName": "ProductDetail",
+          "viewLevel": 2
+        },
+        "about": {
+          "viewId": "about",
+          "viewName": "About",
+          "viewLevel": 1
+        },
+        "notFound": {
+          "viewId": "notFound",
+          "viewName": "NotFound",
+          "viewLevel": 1
+        }
+      }
+    }
+  }
+}

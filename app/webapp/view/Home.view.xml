@@ -1,0 +1,125 @@
+<!--
+  Home.view.xml — Module 4
+  =========================
+  Page d'accueil. Route : pattern=""  (URL racine)
+  Démontre :
+  • navTo() sans paramètre (navigation vers ProductList)
+  • navTo() avec paramètre (navigation directe vers un détail)
+  • Tuiles de navigation (GenericTile)
+-->
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="com.uit.myapp.controller.Home"
+    displayBlock="true">
+
+  <Page
+      id="homePage"
+      title="{i18n>homeTitle}"
+      showNavButton="false">
+
+    <content>
+      <VBox class="sapUiResponsiveMargin" alignItems="Center">
+
+        <!-- En-tête de bienvenue -->
+        <ObjectHeader
+            title="{i18n>homeWelcome}"
+            intro="{i18n>homeSubtitle}"
+            icon="sap-icon://home"
+            class="sapUiSmallMarginBottom"
+            fullScreenOptimized="true"/>
+
+        <!-- Tuiles de navigation -->
+        <FlexBox wrap="Wrap" justifyContent="Center">
+          <items>
+
+            <!-- Tuile → ProductList (navTo sans paramètre) -->
+            <GenericTile
+                id="tileProducts"
+                header="Catalogue produits"
+                subheader="6 produits disponibles"
+                press=".onNavToProductList"
+                class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+              <tileContent>
+                <TileContent unit="produits">
+                  <content>
+                    <NumericContent
+                        value="6"
+                        icon="sap-icon://product"
+                        withMargin="false"/>
+                  </content>
+                </TileContent>
+              </tileContent>
+            </GenericTile>
+
+            <!-- Tuile → Détail direct d'un produit (navTo avec paramètre) -->
+            <GenericTile
+                id="tileFeatured"
+                header="Produit vedette"
+                subheader="Laptop Pro 15 Ultra"
+                press=".onNavToFeatured"
+                class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+              <tileContent>
+                <TileContent>
+                  <content>
+                    <NumericContent
+                        value="★ 4.5"
+                        icon="sap-icon://laptop"
+                        withMargin="false"/>
+                  </content>
+                </TileContent>
+              </tileContent>
+            </GenericTile>
+
+            <!-- Tuile → À propos -->
+            <GenericTile
+                id="tileAbout"
+                header="À propos"
+                subheader="Infos sur l'application"
+                press=".onNavToAbout"
+                class="sapUiSmallMarginBottom">
+              <tileContent>
+                <TileContent>
+                  <content>
+                    <NumericContent
+                        value="v1.0"
+                        icon="sap-icon>//information"
+                        withMargin="false"/>
+                  </content>
+                </TileContent>
+              </tileContent>
+            </GenericTile>
+
+          </items>
+        </FlexBox>
+
+        <!-- Démonstration de l'URL Hash actuelle -->
+        <Panel
+            headerText="URL Hash — Comment ça marche ?"
+            class="sapUiResponsiveMargin"
+            width="100%"
+            expandable="true"
+            expanded="true">
+          <content>
+            <VBox class="sapUiSmallMargin">
+              <Text text="URL actuelle : http://localhost:8080/index.html#/" class="sapUiSmallMarginBottom"/>
+              <Text text="• # = séparateur entre l'URL de la page et le hash UI5"/>
+              <Text text="• Le hash change à chaque navigation (sans rechargement)"/>
+              <Text text="• Exemples : #/products  |  #/products/p001  |  #/about"/>
+              <HBox class="sapUiSmallMarginTop" wrap="Wrap">
+                <Button text="→ #/products"           press=".onNavToProductList" class="sapUiSmallMarginEnd sapUiSmallMarginBottom"/>
+                <Button text="→ #/categories"        press=".onNavToCategoryList" class="sapUiSmallMarginEnd sapUiSmallMarginBottom"/>
+                <Button text="→ #/products/p001"      press=".onNavToFeatured"    class="sapUiSmallMarginEnd sapUiSmallMarginBottom"/>
+                <Button text="→ #/about"              press=".onNavToAbout"       class="sapUiSmallMarginEnd sapUiSmallMarginBottom"/>
+                <Button text="→ #/page-inexistante"   press=".onNavToNotFound"    class="sapUiSmallMarginBottom"/>
+              </HBox>
+            </VBox>
+          </content>
+        </Panel>
+
+      </VBox>
+    </content>
+
+  </Page>
+
+</mvc:View>

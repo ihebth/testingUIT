@@ -1,0 +1,36 @@
+<!--
+  About.view.xml — Module 4
+  Route : pattern="about"
+-->
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="com.uit.myapp.controller.About"
+    displayBlock="true">
+  <Page title="{i18n>aboutTitle}" showNavButton="true" navButtonPress=".onNavBack">
+    <content>
+      <VBox class="sapUiResponsiveMargin">
+        <ObjectHeader title="Module 4 — Navigation &amp; Routage" intro="SAP UI5 Formation" icon="sap-icon://information"/>
+        <Panel headerText="Description" class="sapUiSmallMarginBottom" width="auto">
+          <content>
+            <VBox class="sapUiSmallMargin">
+              <Text text="{i18n>aboutText}"/>
+              <Text text="{i18n>aboutVersion}" class="sapUiSmallMarginTop"/>
+            </VBox>
+          </content>
+        </Panel>
+        <Panel headerText="Routes de l'application" width="auto">
+          <content>
+            <VBox class="sapUiSmallMargin">
+              <Text text="• #/              → Home (Accueil)"/>
+              <Text text="• #/products      → ProductList (Catalogue)"/>
+              <Text text="• #/products/{id} → ProductDetail (Détail)"/>
+              <Text text="• #/about         → About (Cette page)"/>
+              <Text text="• #/*             → NotFound (Page introuvable)"/>
+            </VBox>
+          </content>
+        </Panel>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>
